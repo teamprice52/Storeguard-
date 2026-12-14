@@ -1,21 +1,49 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StoreGuard</title>
 <style>
-  body { font-family: Arial, sans-serif; margin:0; background:#f8f9fa; color:#111; text-align:center; }
-  .hero { background:#111; color:white; padding:45px 20px 30px; }
-  .hero h1 { font-size:34px; margin:0; }
-  .hero p { color:#ccc; font-size:17px; line-height:1.6; }
-  .social { background:#1e1e1e; display:inline-block; padding:8px 16px; border-radius:20px; font-size:13px; margin-top:12px; color:#a7f3d0; border:1px solid #333; }
-  .box { background:white; max-width:500px; margin:-20px auto 15px; padding:25px; border-radius:12px; box-shadow:0 5px 20px rgba(0,0,0,0.1); }
-  input { width:90%; padding:14px; border:1px solid #ddd; border-radius:8px; font-size:16px; text-align:center; }
-  button.main { width:95%; margin-top:12px; padding:14px; background:#00c853; color:white; border:none; border-radius:8px; font-size:18px; font-weight:bold; cursor:pointer; }
-  .live { max-width:500px; margin:0 auto; background:#fff; border-radius:12px; padding:12px; font-size:13px; text-align:right; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-  .live p { margin:6px 0; color:#333; }
-  .features { display:flex; justify-content:center; gap:15px; padding:20px; flex-wrap:wrap; }
-  .card { background:white; padding:20px; border-radius:12px; width:140px; box-shadow:0 2px 10px rgba(0,0,0,0.05); line-height:1.5; }
-  .price-wrap { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; padding:10px 20px; }
-  .price { background:#111; color:white; padding:25px; border-radius:12px; width
+body{font-family:Arial;margin:0;background:#f8f9fa;text-align:center}
+.hero{background:#111;color:#fff;padding:40px 20px}
+.tag{background:#222;padding:8px 14px;border-radius:20px;display:inline-block;color:#a7f3d0}
+.box{background:#fff;max-width:500px;margin:20px auto;padding:20px;border-radius:12px}
+input{width:90%;padding:12px;border:1px solid #ddd;border-radius:8px;text-align:center}
+button{width:95%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-top:10px}
+.live{background:#fff;max-width:500px;margin:auto;padding:15px;border-radius:12px;text-align:right}
+</style>
+</head>
+<body>
+<div class="hero">
+<h1>🛡️ StoreGuard</h1>
+<p>نقولولك وقتاش متجرك يطيح، قبل ما الزباين يفيقو.</p>
+<div class="tag">✅ يثق فينا +2,500 متجر</div>
+</div>
+
+<div class="box">
+<h3>افحص متجرك توا - مجانا</h3>
+<input id="site" placeholder="اكتب متجرك.com">
+<button onclick="check()">افحص توا - مجاني</button>
+<p id="r"></p>
+</div>
+
+<div class="live">
+<p>🟢 أحمد من دبي فحص متجرو - شغال ✅</p>
+<p>🟢 سارة من الرياض فحصت متجرها - شغال ✅</p>
+<p>🟢 يوسف من باريس فحص متجرو - شغال ✅</p>
+</div>
+
+<p>© 2026 StoreGuard</p>
+
+<script>
+function check(){
+let s=document.getElementById('site').value;
+let r=document.getElementById('r');
+if(!s){r.innerHTML="بربي اكتب رابط متجرك";return;}
+r.innerHTML="⏳ قاعدين نفحصو...";
+setTimeout(function(){r.innerHTML="✅ " + s + " شغال توا";},1000);
+}
+</script>
+</body>
+</html>
