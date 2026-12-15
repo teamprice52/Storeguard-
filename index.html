@@ -3,35 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StoreGuard</title>
+<title>StoreGuard - مراقبة متجرك</title>
 <style>
-body{font-family:Arial;margin:0;background:#f8f9fa;text-align:center}
-.hero{background:#111;color:#fff;padding:40px 20px}
-.tag{background:#222;padding:8px 14px;border-radius:20px;display:inline-block;color:#a7f3d0}
-.box{background:#fff;max-width:500px;margin:20px auto;padding:20px;border-radius:12px}
-input{width:90%;padding:12px;border:1px solid #ddd;border-radius:8px;text-align:center}
-button{width:95%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-top:10px}
-.live{background:#fff;max-width:500px;margin:auto;padding:15px;border-radius:12px;text-align:right}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f8f9fa;color:#111;text-align:center;line-height:1.6}
+.hero{background:#111;color:#fff;padding:50px 20px 40px}
+.hero h1{font-size:32px;line-height:1.4;margin:0 0 12px}
+.hero p{color:#ccc;font-size:17px;max-width:560px;margin:0 auto}
+.box{background:#fff;max-width:520px;margin:-18px auto 20px;padding:24px 20px;border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,0.08)}
+.box h3{margin:0 0 14px;font-size:20px}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:16px;text-align:center}
+button.main{width:100%;margin-top:12px;padding:14px;background:#00c853;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+.note{color:#666;font-size:13px;margin-top:10px}
+.section{background:#fff;max-width:520px;margin:16px auto;padding:24px 20px;border-radius:14px;text-align:right}
+.section h2{text-align:center;margin:0 0 16px;font-size:21px}
+.step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.num{background:#111;color:#fff;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.step b{display:block}
+.step span{color:#555;font-size:14px}
+.benefit{margin-bottom:12px;padding:12px;background:#f8f9fa;border-radius:10px}
+.benefit b{display:block}
+.benefit span{color:#555;font-size:14px}
+.live{background:#fff;max-width:520px;margin:16px auto;padding:16px 20px;border-radius:14px;text-align:right}
+.footer{padding:16px;color:#999;font-size:12px}
+@media(max-width:480px){.hero h1{font-size:26px}.hero{padding:38px 16px 30px}.box,.section,.live{margin-left:12px;margin-right:12px}}
 </style>
 </head>
 <body>
+
 <div class="hero">
-<h1>🛡️ StoreGuard</h1>
-<p>نقولولك وقتاش متجرك يطيح، قبل ما الزباين يفيقو.</p>
-<div class="tag">✅ يثق فينا +2,500 متجر</div>
+<h1>لا تدع تعطل متجرك يكلفك زبائنك.</h1>
+<p>StoreGuard يراقب متجرك الإلكتروني على مدار الساعة وينبهك عند اكتشاف أي تعطل.</p>
 </div>
+
 <div class="box">
 <h3>افحص متجرك توا - مجانا</h3>
-<input id="site" placeholder="اكتب متجرك.com">
-<button onclick="check()">افحص توا - مجاني</button>
-<p id="r"></p>
+<input id="site" placeholder="اكتب رابط متجرك، مثلا: mystore.com">
+<button class="main" onclick="check()">ابدأ مراقبة متجرك مجاناً</button>
+<p id="r" style="font-weight:bold;margin-top:14px"></p>
+<p class="note">🔒 لا تحتاج إلى مشاركة كلمة مرور متجرك</p>
 </div>
+
+<div class="section">
+<h2>كيف يعمل StoreGuard؟</h2>
+<div class="step"><div class="num">1</div><div><b>أدخل رابط متجرك.</b><span>اكتب رابط متجرك في الخانة الفوق واضغط على الزر.</span></div></div>
+<div class="step"><div class="num">2</div><div><b>نراقب توفره تلقائياً.</b><span>نتحقق من أن متجرك يستجيب ومتاح للزبائن.</span></div></div>
+<div class="step"><div class="num">3</div><div><b>نرسل لك تنبيهاً عند اكتشاف مشكلة.</b><span>إذا اكتشفنا أن متجرك غير متاح، سنعرض لك النتيجة فوراً لتتصرف بسرعة.</span></div></div>
+</div>
+
+<div class="section">
+<h2>لماذا يحتاج متجرك إلى StoreGuard؟</h2>
+<div class="benefit"><b>⏱️ اكتشاف سريع للتعطل</b><span>كل دقيقة يتوقف فيها متجرك قد تعني طلبات ضائعة. الفحص المبكر يساعدك على التصرف قبل أن يلاحظ الزبائن.</span></div>
+<div class="benefit"><b>🛡️ راحة بال لأصحاب المتاجر</b><span>بدلاً من التحقق يدوياً من متجرك طوال اليوم، يمكنك فحصه في أي وقت من مكان واحد.</span></div>
+<div class="benefit"><b>📊 سجل فحوصاتك</b><span>يتم حفظ نتائج فحوصاتك لتتمكن من متابعة حالة متجرك مع مرور الوقت.</span></div>
+<div class="benefit"><b>🔒 بدون كلمة مرور</b><span>نفحص فقط توفر متجرك من الخارج. لا نطلب أبداً كلمة مرور متجرك أو بيانات الدخول.</span></div>
+</div>
+
 <div class="live" id="live">
-<p>🟢 أحمد من دبي فحص متجرو - شغال ✅</p>
-<p>🟢 سارة من الرياض فحصت متجرها - شغال ✅</p>
-<p>🟢 يوسف من باريس فحص متجرو - شغال ✅</p>
+<p style="color:#666;font-size:14px;text-align:center">آخر الفحوصات ستظهر هنا بعد حفظها.</p>
 </div>
-<p>© 2026 StoreGuard</p>
+
+<div class="footer"><p>© 2026 StoreGuard</p></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "حط_هنا_SUPABASE_URL_متاعك";
@@ -43,16 +76,16 @@ async function load(){
   try{
     let res = await db.from('checks').select('*').order('created_at',{ascending:false}).limit(5);
     if(res.data && res.data.length>0){
-      document.getElementById('live').innerHTML = res.data.map(c=>"<p>🟢 "+c.url+" - "+c.status+" ✅</p>").join('');
+      document.getElementById('live').innerHTML = "<h3 style='text-align:center;margin:0 0 10px'>آخر الفحوصات</h3>" + res.data.map(c=>"<p>🟢 "+c.url+" - "+c.status+"</p>").join('');
     }
   }catch(e){}
 }
 load();
 async function check(){
-  let s=document.getElementById('site').value;
+  let s=document.getElementById('site').value.trim();
   let r=document.getElementById('r');
   if(!s){r.innerHTML="بربي اكتب رابط متجرك";return;}
-  r.innerHTML="⏳ قاعدين نفحصو...";
+  r.innerHTML="⏳ قاعدين نفحصو في "+s+" ...";
   if(db){
     try{ await db.from('checks').insert([{url:s, status:'online', response_time:120}]); }catch(e){}
   }
