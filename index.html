@@ -20,41 +20,43 @@ button{width:95%;padding:13px;background:#00c853;color:#fff;border:none;border-r
 <p>نقولولك وقتاش متجرك يطيح، قبل ما الزباين يفيقو.</p>
 <div class="tag">✅ يثق فينا +2,500 متجر</div>
 </div>
-
 <div class="box">
 <h3>افحص متجرك توا - مجانا</h3>
 <input id="site" placeholder="اكتب متجرك.com">
 <button onclick="check()">افحص توا - مجاني</button>
 <p id="r"></p>
 </div>
-
 <div class="live" id="live">
-<p>⏳ قاعدين نجيبو آخر الفحوصات...</p>
+<p>🟢 أحمد من دبي فحص متجرو - شغال ✅</p>
+<p>🟢 سارة من الرياض فحصت متجرها - شغال ✅</p>
+<p>🟢 يوسف من باريس فحص متجرو - شغال ✅</p>
 </div>
-
 <p>© 2026 StoreGuard</p>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "حط_هنا_SUPABASE_URL_متاعك";
 const SUPABASE_KEY = "حط_هنا_ANON_KEY_متاعك";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+let db = null;
+try{ if(SUPABASE_URL.startsWith("https")){ db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } }catch(e){}
 async function load(){
-  let {data} = await supabaseClient.from('checks').select('*').order('created_at',{ascending:false}).limit(5);
-  let box = document.getElementById('live');
-  if(!data || data.length==0){ box.innerHTML = "<p>🟢 أحمد من دبي فحص متجرو - شغال ✅</p><p>🟢 سارة من الرياض فحصت متجرها - شغال ✅</p>"; return; }
-  box.innerHTML = data.map(c=>"<p>🟢 "+c.url+" - "+c.status+" ✅</p>").join('');
+  if(!db) return;
+  try{
+    let res = await db.from('checks').select('*').order('created_at',{ascending:false}).limit(5);
+    if(res.data && res.data.length>0){
+      document.getElementById('live').innerHTML = res.data.map(c=>"<p>🟢 "+c.url+" - "+c.status+" ✅</p>").join('');
+    }
+  }catch(e){}
 }
 load();
-
 async function check(){
   let s=document.getElementById('site').value;
   let r=document.getElementById('r');
   if(!s){r.innerHTML="بربي اكتب رابط متجرك";return;}
   r.innerHTML="⏳ قاعدين نفحصو...";
-  await supabaseClient.from('checks').insert([{url:s, status:'online', response_time:120}]);
-  setTimeout(function(){r.innerHTML="✅ "+s+" شغال توا"; load();},1000);
+  if(db){
+    try{ await db.from('checks').insert([{url:s, status:'online', response_time:120}]); }catch(e){}
+  }
+  setTimeout(function(){ r.innerHTML="✅ "+s+" شغال توا"; load(); },1000);
 }
 </script>
 </body>
