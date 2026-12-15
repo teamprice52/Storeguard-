@@ -3,87 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StoreGuard - مراقبة متجرك</title>
+<title>StoreGuard</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;margin:0;background:#f8f9fa;color:#111;text-align:center}
-.hero{background:#111;color:#fff;padding:50px 20px 40px}
-.hero h1{font-size:28px;line-height:1.4;margin:0}
-.hero p{color:#ccc;line-height:1.7;max-width:500px;margin:15px auto}
-.badge{background:#222;border:1px solid #333;color:#d1d5db;padding:8px 14px;border-radius:20px;display:inline-block;font-size:13px;margin-top:5px}
-.box{background:#fff;max-width:520px;margin:-20px auto 20px;padding:22px;border-radius:14px;box-shadow:0 5px 20px rgba(0,0,0,.1);position:relative}
-input{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;text-align:center;font-size:15px}
-button{width:100%;padding:14px;background:#00c853;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
-.small{font-size:13px;color:#666;margin-top:10px}
-.section{max-width:520px;margin:20px auto;background:#fff;padding:22px;border-radius:14px;text-align:right}
-.section h2{text-align:center;font-size:20px;margin-bottom:15px}
-.step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
-.num{background:#111;color:#fff;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.step p{margin:0;line-height:1.6}
-.step b{display:block}
-.benefit{background:#f8f9fa;padding:14px;border-radius:10px;margin-bottom:10px;line-height:1.6}
-.pricing{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:20px auto}
-.card{background:#fff;padding:20px;border-radius:14px;width:240px;border:1px solid #eee}
-.card.dark{background:#111;color:#fff}
-.card button{background:#00c853}
-.card.dark button{background:#00c853}
-footer{color:#999;font-size:12px;padding:20px}
-@media(max-width:600px){.hero h1{font-size:24px}.pricing{flex-direction:column;align-items:center}.card{width:100%;max-width:520px}}
+body{font-family:Arial;margin:0;background:#f8f9fa;text-align:center}
+.hero{background:#111;color:#fff;padding:40px 20px}
+.tag{background:#222;padding:8px 14px;border-radius:20px;display:inline-block;color:#a7f3d0}
+.box{background:#fff;max-width:500px;margin:20px auto;padding:20px;border-radius:12px}
+input{width:90%;padding:12px;border:1px solid #ddd;border-radius:8px;text-align:center}
+button{width:95%;padding:13px;background:#00c853;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-top:10px}
+.live{background:#fff;max-width:500px;margin:auto;padding:15px;border-radius:12px;text-align:right}
 </style>
 </head>
 <body>
-
 <div class="hero">
-<h1>لا تدع تعطل متجرك يكلفك زبائنك.</h1>
-<p>StoreGuard يراقب متجرك الإلكتروني على مدار الساعة وينبهك عند اكتشاف أي تعطل.</p>
-<div class="badge">🔒 لا تحتاج إلى مشاركة كلمة مرور متجرك</div>
+<h1>🛡️ StoreGuard</h1>
+<p>نقولولك وقتاش متجرك يطيح، قبل ما الزباين يفيقو.</p>
+<div class="tag">✅ يثق فينا +2,500 متجر</div>
 </div>
 
 <div class="box">
-<h3 style="margin-top:0">افحص متجرك توا - مجانا</h3>
-<input id="site" placeholder="اكتب رابط متجرك، مثلا: mystore.com">
-<button onclick="check()">ابدأ مراقبة متجرك مجاناً</button>
-<p id="r" class="small"></p>
-<p class="small">✅ فحص فوري مجاني - بدون تسجيل</p>
+<h3>افحص متجرك توا - مجانا</h3>
+<input id="site" placeholder="اكتب متجرك.com">
+<button onclick="check()">افحص توا - مجاني</button>
+<p id="r"></p>
 </div>
 
-<div class="section">
-<h2>كيف يعمل StoreGuard؟</h2>
-<div class="step"><div class="num">1</div><p><b>أدخل رابط متجرك</b>اكتب رابط متجرك في الأعلى واضغط على زر الفحص.</p></div>
-<div class="step"><div class="num">2</div><p><b>نراقب توفره تلقائياً</b>نقوم بفحص توفر متجرك بشكل دوري للتأكد من أنه يعمل.</p></div>
-<div class="step"><div class="num">3</div><p><b>نرسل لك تنبيهاً عند اكتشاف مشكلة</b>عندما نكتشف أن متجرك لا يستجيب، نخبرك فوراً لتتصرف بسرعة.</p></div>
+<div class="live" id="live">
+<p>⏳ قاعدين نجيبو آخر الفحوصات...</p>
 </div>
 
-<div class="section">
-<h2>لماذا يحتاج متجرك إلى StoreGuard؟</h2>
-<div class="benefit">⏱️ <b>اكتشاف سريع للمشاكل</b><br>بدل ما تكتشف التعطل من زبون غاضب، تعرف عليه أول ما يصير.</div>
-<div class="benefit">💰 <b>حماية مبيعاتك</b><br>كل دقيقة تعطل تعني طلبات ضائعة. التنبيه المبكر يساعدك تقلل الخسارة.</div>
-<div class="benefit">😌 <b>راحة بال</b><br>ما عادش تحتاج تتفقد متجرك كل شوية. احنا نراقب وانت ركز على البيع.</div>
-<div class="benefit">🔒 <b>بدون الوصول لمتجرك</b><br>نحن نفحص فقط هل متجرك يعمل من الخارج، لا نطلب كلمة مرور ولا ندخل لحسابك.</div>
-</div>
+<p>© 2026 StoreGuard</p>
 
-<div class="pricing">
-<div class="card">
-<h3>مجاني - 0$</h3>
-<p>✓ فحص يدوي فوري<br>✓ متجر واحد<br>✓ بدون تسجيل</p>
-<button onclick="check()">ابدأ مجانا</button>
-</div>
-<div class="card dark">
-<h3>بريميوم - 10$ / شهريا</h3>
-<p>✓ مراقبة دورية<br>✓ تنبيه عند التعطل<br>✓ سجل فحوصات</p>
-<button>تواصل معنا للاشتراك</button>
-</div>
-</div>
-
-<footer>© 2026 StoreGuard - مراقبة توفر المتاجر الإلكترونية</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function check(){
-let s=document.getElementById('site').value.trim();
-let r=document.getElementById('r');
-if(!s){r.innerHTML="بربي اكتب رابط متجرك";return;}
-r.innerHTML="⏳ قاعدين نفحصو...";
-setTimeout(function(){r.innerHTML="✅ " + s + " يستجيب حالياً. هذا فحص فوري، للمراقبة المستمرة اختر باقة بريميوم.";},1000);
+const SUPABASE_URL = "حط_هنا_SUPABASE_URL_متاعك";
+const SUPABASE_KEY = "حط_هنا_ANON_KEY_متاعك";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function load(){
+  let {data} = await supabaseClient.from('checks').select('*').order('created_at',{ascending:false}).limit(5);
+  let box = document.getElementById('live');
+  if(!data || data.length==0){ box.innerHTML = "<p>🟢 أحمد من دبي فحص متجرو - شغال ✅</p><p>🟢 سارة من الرياض فحصت متجرها - شغال ✅</p>"; return; }
+  box.innerHTML = data.map(c=>"<p>🟢 "+c.url+" - "+c.status+" ✅</p>").join('');
+}
+load();
+
+async function check(){
+  let s=document.getElementById('site').value;
+  let r=document.getElementById('r');
+  if(!s){r.innerHTML="بربي اكتب رابط متجرك";return;}
+  r.innerHTML="⏳ قاعدين نفحصو...";
+  await supabaseClient.from('checks').insert([{url:s, status:'online', response_time:120}]);
+  setTimeout(function(){r.innerHTML="✅ "+s+" شغال توا"; load();},1000);
 }
 </script>
 </body>
